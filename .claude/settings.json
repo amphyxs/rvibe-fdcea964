@@ -1,0 +1,31 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(*)",
+      "Read(*)",
+      "Write(*)",
+      "Edit(*)",
+      "Glob(*)",
+      "Grep(*)",
+      "WebFetch(*)",
+      "WebSearch(*)",
+      "mcp__figma__get_figma_data",
+      "mcp__figma__download_figma_images",
+      "mcp__timeweb__*"
+    ],
+    "deny": []
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "mcp__timeweb__create_database",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash scripts/check-db-needed.sh"
+          }
+        ]
+      }
+    ]
+  }
+}
